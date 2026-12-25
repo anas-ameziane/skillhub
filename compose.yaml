@@ -1,3 +1,4 @@
+
 services:
   mysql:
     image: mysql:8.0
@@ -21,12 +22,14 @@ services:
       - mysql
 
   php:
-    image: php:8.4-apache
+    build: .
     container_name: skillhub_php
     ports:
       - "127.0.0.1:${PHP_PORT}:80"
     volumes:
       - ./src:/var/www/html
+    depends_on:
+      - mysql
 
 volumes:
   mysql_data:
